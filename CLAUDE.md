@@ -4,29 +4,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-The GitHub **profile README** (`greenkey20/greenkey20`, branch `main`). It contains a single file, `README.md`, written in Korean (합니다체) with shields.io badges. There is no build, lint, or test tooling. **A push goes live immediately** at https://github.com/greenkey20, and the page is used as a recruiting reference link, so wrong claims are costly.
+The GitHub **profile README** (`greenkey20/greenkey20`, branch `main`). It tracks two files, `README.md` and this `CLAUDE.md`, and **both are public**. The README is written in Korean with shields.io badges: the intro lines use 합니다체, while the Experience and project sections use a noun-ending / "~함" style (명사형). Keep that split. There is no build, lint, or test tooling. **A push goes live immediately** at https://github.com/greenkey20, and the page is used as a recruiting reference link, so wrong claims are costly.
 
 ## Workflow
 
 - Show the diff first. Commit and push only when the user asks (they have consistently reviewed edits before publishing).
-- Another agent has edited the README on the remote before, so run `git pull --rebase` before pushing.
-- After publishing, check that every linked repo is public (`gh repo view greenkey20/<repo> --json isPrivate -q .isPrivate`) and that external links resolve. `modu_llm5` is **private**, so it appears as text only, never as a link.
+- Another agent has edited the README on the remote before, so run `git pull --rebase` before pushing (commit first if the working tree is dirty).
+- After publishing, check that every linked repo is public (`gh repo view <owner>/<repo> --json isPrivate -q .isPrivate`) and that external links resolve. `modu_llm5` is **private**, so it appears as text only, never as a link. `solved.ac` answers 403 to scripts; check it in a browser.
+- Because this file is public, keep it free of private details: no customer names, no internal module or code names, no local private paths, no personal documents.
 
 ## Where the facts come from
 
 The README summarizes material that lives elsewhere; do not invent or inflate anything.
 
-- **Work experience**: the user's Notion CV (https://greenkey20.notion.site/eunyoung-kang) is the source of truth. It is JavaScript-rendered, so WebFetch and curl return nothing; read the exported `.md` the user provides instead.
+- **Work experience**: the user's Notion CV (https://greenkey20.notion.site/eunyoung-kang) is the source of truth. It is JavaScript-rendered, so WebFetch and curl return nothing; read the exported `.md` the user provides, or the Notion connector if it is signed in.
+- **Exact project periods**: the project overview PDFs the user keeps with their application materials (We Make Salad / SOSOBUTSTRONG 2022.3.2 ~ 2022.4.4, Alloc 2023.6.28 ~ 2023.8.6). Where no PDF gives a period, the CV wins and the month-level period stays.
+- **Dates of degrees, certifications, and courses**: the user's official certificates, written to the day (`yyyy.m.d`) when the certificate shows it.
 - **Project details**: the sibling repos under `~/Documents/Development/` (`inner-orbit`, `song-lingo`, `SOSOBUTSTRONG` (a fork of a team repo), `knou-key-project`). Verify claims against their code or READMEs before writing them.
-- **Company code** (`project_if/`, Tradegene) may be read to verify claims, but no source code or internal details go into this README.
+- **Company code** (`project_if/`, the Tradegene product) may be read to verify claims, but no source code or internal details go into this README, and customers are never named.
 
 ## Content rules the user has decided
 
-- Describe the work role accurately. The Tradegene R&R is the **algorithmic-trading backend**: algorithm signal event log and rule signal, Risk Management, Portfolio, plus their `_query` services (Hexagonal + CQRS MSA). The user is also **sub-responsible for the data (custom) management MSA** (KRX order-book snapshots and per-second statistics into Redis/DB); the **execution candles belong to a colleague**, so never claim them. It is not the web front end. The CLS payment system is ProFrame (C) / Oracle, kept separate from the Java/Spring Boot work.
-- `project_if/` has no git history, so authorship cannot be verified from the code. Code review only confirmed that these structures exist (Hexagonal + CQRS, signal/rule/risk/portfolio modules, an EventBuffer cache in the KDB and Woori `bond_algorithm`, per-tick/per-timer order snapshot caches in data management). Who did what comes from the user's own statements.
-- Tradegene may be described (it is the company's public product, tradegene.co.kr). Customers appear only as initials, as in the CV; never add anything beyond what the CV already shows.
+- **Role accuracy.** The Tradegene work is backend: Risk Management, Portfolio, and the algorithm signal (signal event log, rule signal) services plus their `_query` services (Hexagonal + CQRS MSA). Portfolio work was actually done in the in-house crypto project (performance, performance-detail, and position query APIs plus screen mock-ups); in the bank projects the user is only the nominal main owner with little development, so never list Portfolio as a bank-project responsibility. The user did implement two screens (transaction-info transfer and the P&L statement) by reusing the existing screen code structure; describe them only that way. Otherwise this is not a front-end role. The execution candles belong to a colleague, so never claim them. The CLS payment system is ProFrame (C) / Oracle, kept separate from the Java/Spring Boot work.
+- **Event Buffer.** It was a design ("Window-based Event Buffer"): state it as designed, never as implemented, with no storage technology (not Redis) and no figures.
+- **Seniority.** The README and the CV intro say "4년차" (three years and a bit of development). Application documents say "만 3년"; both describe the same fact.
+- **Numbers.** Only include numbers the user can defend in an interview, and keep the README in sync with the CV. The earlier "about 80% memory reduction" and "35% shorter Phase 2" were never measured and were removed; do not add them back unless the user supplies a measured figure. Manual-work counts for CLS are not in the README either. The figures currently allowed are the ones in the CV: reconciliation targets cut to about 2/3 (by count), P&L query latency 37 s, CLS query 20 s to 3 s, 17 settlement currencies, about 20 screens.
+- **No background embellishment.** Do not add unsupported context for CLS (for example the age of the legacy system or missing-alert claims).
+- **Customers and the product.** Tradegene may be described (it is the company's public product, tradegene.co.kr). Never name customers and never add anything beyond what the CV already shows.
+- **Data (custom) management.** The README carries one line about KRX order-book snapshots and per-second statistics stored in Redis/DB, matching the CV summary table. Keep it at that level; do not expand it.
 - The personal blog link was removed on purpose; do not add it back.
-- Only include numbers the user can defend in an interview. The README currently carries "about 80% memory reduction" (the Redis event buffer in the in-house crypto trading project, not the bank projects) and "35% shorter Phase 2" unverified; the user will re-derive the quantitative results while writing the job application, so keep the README in sync with those final numbers. The CLS manual-work count is deliberately not in the README (the CV disagreed with itself, 10 vs 15 per day; 10, the smaller figure, was chosen provisionally and still has to be applied in Notion and confirmed by the user).
-- Where the README and the CV could differ, the user's latest CV wins (decided 2026-11-17): Alloc is dated 2023.7~8, the Modu LLM bootcamp is shown as a single project (the national-bond-market access-infrastructure document RAG), and the data (custom) management sub-responsibility is deliberately left out of both.
-- Team projects (SOSOBUTSTRONG) must state the user's own responsibilities rather than the whole project's.
-- Section order is intentional: Experience, then Web channel experience (Spring MVC/MyBatis/JSP/AJAX projects), then backend design/operations (inner-orbit, song-lingo, RAG), then awards/certifications, then badges and contact. This matches the Web/WTS channel developer posting the page is tailored to.
+- **CV wins on conflicts**, except exact project periods taken from the project PDFs (above). The Modu LLM bootcamp is shown as a single project (the national-bond-market access-infrastructure document RAG, text only because the repo is private) plus one line under courses.
+- **Team projects** must state the user's own responsibilities rather than the whole project's: SOSOBUTSTRONG (inquiries Q&A, seller settlement, notices; Spring Security was not the user's work, so do not list it) and the two Codestates projects.
+- **Section order is intentional**: Experience, Web channel experience (Spring MVC/MyBatis/JSP/AJAX), backend design and operations (Inner Orbit, song-lingo, the RAG project, the Codestates team projects), development tools badges, awards, certifications and education, Also on GitHub, contact. This matches the Web/WTS channel developer posting the page is tailored to.
