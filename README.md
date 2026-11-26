@@ -7,46 +7,47 @@
 
 ## 💼 Experience
 
-**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11 ~ 현재)**
+**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
 
 - **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `PostgreSQL` `Kafka` `Redis`
   - 은행 고객사 3곳의 국채전문유통시장 솔루션 프로젝트에서 딜러용 거래 웹앱의 **백엔드 개발**을 담당
     - Hexagonal Architecture + CQRS 구조의 MSA에서 Kafka 이벤트와 FeignClient로 서비스 간 연계
-    - **Risk Management, 알고리즘(시그널 이벤트 로그 · 룰 시그널)** 서비스와 조회(Query) 서비스를 담당하여 개발
+    - **Risk Management, Portfolio, 알고리즘(시그널 이벤트 로그 · 룰 시그널)** 서비스와 조회(Query) 서비스를 담당하여 개발
    
   - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스를 개발하고(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건에 긴급 대응
     - 거래정보 전송·손익명세 화면을 기존 화면 코드 구조를 활용해 구현하고 서버 API와 연동
     - **운영 데이터 대조·성능 병목 분석**: 매도가능수량 조회 결과를 운영 데이터와 대조해 이상 원인 2가지를 규명·수정하고, 손익명세 조회 지연(응답 37초)은 병목을 정량으로 규명한 뒤 전일 포지션 정리로 해소
 
-  - 사내 크립토거래시스템(Tradegene-crypto, 2025.4 ~ 7)에서 Signal MSA를 맡아 실시간 이벤트로 거래 가능 여부 시그널을 발행하고, 체결→포지션→평가→성과 7단계 이벤트 체인의 정합성 결함을 발견·수정. 시그널 고도화 방안으로 복수 이벤트를 결합하는 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
-    - 룰 기반 시그널 판단 로직 구현: 판정 결과·상태와 판정 근거(JSONB payload)를 시그널 이벤트 로그에 저장해 사후 추적 가능
-    - KRX 호가 전문 수신 시 **호가 초 단위 스냅샷과 통계**를 생성해 Redis/DB에 저장
+  - 룰 기반 시그널 판단 로직 구현: 판정 결과·상태와 판정 근거(JSONB payload)를 시그널 이벤트 로그에 저장해 사후 추적 가능
+  - KRX 호가 전문 수신 시 **호가 초 단위 스냅샷과 통계**를 생성해 Redis/DB에 저장
+  - 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서 Signal MSA를 맡아 실시간 이벤트로 거래 가능 여부 시그널을 발행하고, 체결→포지션→평가→성과 7단계 이벤트 체인의 정합성 결함을 발견·수정. 시그널 고도화 방안으로 복수 이벤트를 결합하는 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
+    - **Portfolio MSA**: 포트폴리오 성과·성과상세·포지션 내역 조회 API 및 화면 목업 구현
 
-- **CLS 결제 시스템 재구축** (2024.1 ~ 2025.4) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
+- **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
   - 장기 운영 중인 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합
   - 결제 전문(MT298·202·204·900·910) 송수신·결제 대사·지준 처리 업무와 연동 개발 담당
     - 결제 대상 통화 17개의 대사 상태를 전송 전에 검증하고, 담당 화면 약 20개를 XFrame/JavaScript로 구현해 서버 프로그램과 연동
     - 결제 내역 집계 조회를 단일 join 쿼리로 통합해 조회 시간을 20초대에서 3초로 단축하고, MT298·202·204의 MX 전환 작업 수행
 
-**한국산업은행 · 행원/대리 (2011.12 ~ 2018.4)**
+**한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
 
 - 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
 
 ## 🌐 Web 채널 개발 경험 (Spring MVC · MyBatis · JSP · AJAX)
 
-### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3~4)
-`Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Spring Security` `Maven`
+### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
+`Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
 
-구매자와 판매자가 거래하는 웹 서비스를 팀으로 개발했습니다. 저는 **문의(Q&A), 판매자 정산, 공지사항** 기능을 담당했습니다.
-- **1:1 문의/답변**: 구매자의 문의 등록·수정·삭제·검색과 판매자의 답변(첨부파일 포함)을 구현하고, 답변이 등록되면 JavaMail로 구매자에게 이메일을 발송했습니다. 답변 평점은 AJAX로 비동기 처리했습니다.
-- **주문 연동 AJAX**: 문의 작성 시 구매자의 주문 목록을 페이징 정보와 함께 JSON으로 비동기 조회하고, 주문번호 확인과 판매자명 자동완성 검색을 구현했습니다.
-- **판매자 정산**: 오늘의 신규 주문, 배송 상태별 건수, 정산 예정 금액을 집계하는 MyBatis/Oracle SQL을 작성하고(수수료 5% 반영), 새로고침은 AJAX로 처리했습니다. 정산 상세 목록은 페이징하고, Apache POI로 **엑셀 다운로드**를 제공합니다.
-- **공지사항**: 관리자 공지 등록·수정과 사용자 목록·상세 조회를 구현했습니다.
+구매자와 판매자가 거래하는 웹 서비스를 팀으로 개발. **문의(Q&A), 판매자 정산, 공지사항** 기능 담당
+- **1:1 문의/답변**: 구매자의 문의 등록·수정·삭제·검색과 판매자의 답변(첨부파일 포함) 구현, 답변 등록 시 JavaMail로 구매자에게 이메일 발송, 답변 평점은 AJAX로 비동기 처리
+- **주문 연동 AJAX**: 문의 작성 시 구매자의 주문 목록을 페이징 정보와 함께 JSON으로 비동기 조회, 주문번호 확인과 판매자명 자동완성 검색 구현
+- **판매자 정산**: 오늘의 신규 주문, 배송 상태별 건수, 정산 예정 금액을 집계하는 MyBatis/Oracle SQL 작성(수수료 5% 반영), 새로고침은 AJAX로 처리, 정산 상세 목록 페이징, Apache POI로 **엑셀 다운로드** 제공
+- **공지사항**: 관리자 공지 등록·수정과 사용자 목록·상세 조회 구현
 
-### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.7~8)
+### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
 `Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
 
-목표 기간과 분량을 입력하면 매 회 수행할 분량을 계산해 주고, 일정 저장·수행 트래킹·통계·게시판을 제공하는 웹 서비스입니다. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8)**.
+목표 기간과 분량을 입력하면 매 회 수행할 분량을 계산해 주고, 일정 저장·수행 트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
 - Spring Boot + JSP/JSTL + jQuery로 화면과 API를 모두 개발하고 Tomcat(WAR)으로 배포
 - Spring Security 적용(아래 Stack Overflow 클론에서 학습한 구성을 응용)
 - GitHub Actions로 빌드 후 S3에 올리고 CodeDeploy로 EC2에 배포하는 **CI/CD 파이프라인** 구성
@@ -57,7 +58,7 @@
 ### 🪐 [Inner Orbit](https://github.com/greenkey20/inner-orbit): 감정·인사이트 로그 서비스 (백엔드 중심 개인 프로젝트)
 `Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `React`
 
-개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스입니다.
+개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스
 - **헥사고날 아키텍처(Ports & Adapters)** 로 도메인(`auth`, `log`, `ai`, `weeklyreport`)과 외부 기술(JPA·OpenAI·Redis)을 분리
 - **JWT 인증/인가**: Spring Security + jjwt, BCrypt 해시, 사용자별 데이터 완전 격리(`users` 테이블 + FK)
 - **DB 마이그레이션 운영 규칙**: Flyway(V1~V10)로 스키마 변화를 관리. 커밋된 migration은 수정·삭제하지 않고 새 버전으로 고치는 원칙을 세워 운영 DB와 어긋나지 않게 관리
@@ -69,7 +70,7 @@
 ### 🎵 [song-lingo](https://github.com/greenkey20/song-lingo): 외국어 문장 발음·받아쓰기 연습 서비스 (기획부터 배포까지 1인 개발)
 `Python` `Streamlit` `faster-whisper` `PostgreSQL` `Oracle Cloud` `Cloudflare Tunnel`
 
-듣고 따라읽거나 받아쓰면 STT로 인식해 오류율(WER/CER)과 틀린 부분을 알려주는 음성 학습 앱입니다. **https://songlingo.kr** 에서 실제로 운영 중입니다.
+듣고 따라읽거나 받아쓰면 STT로 인식해 오류율(WER/CER)과 틀린 부분을 알려주는 음성 학습 앱. **https://songlingo.kr** 에서 실제 운영 중
 - 로그인(scrypt 해시, 실패 5회 잠금), 로그인 유지 토큰(DB에는 해시만 저장), 초대 코드 가입, 사용자별 서버 저장
 - 앱 시작 시 순서대로 적용되는 SQL 마이그레이션 (`migrations/*.sql`)
 - Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포 및 운영
@@ -78,22 +79,13 @@
 ### 🤖 국채전문유통시장 접속 인프라 개선 문서 RAG (모두의 연구소 AI/LLM 서비스 개발 부트캠프 5기, 2026.2~5, 풀스택 1인)
 `Python` `LangChain` `RAG`
 
-프롬프트 엔지니어링과 Advanced RAG를 적용해 구현했습니다. (과제 저장소는 비공개)
+프롬프트 엔지니어링과 Advanced RAG 적용 구현 (과제 저장소는 비공개)
 
 ### 👥 코드스테이츠 백엔드 부트캠프 팀 프로젝트 (RESTful API, 2022.12 ~ 2023.1)
 `Java 11` `Spring Boot 2` `Spring Data JPA` `Spring Security` `MySQL` `AWS`
 
-- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)을 구현하고 Spring Security(STATELESS 세션·CORS·권한별 접근 제어)를 학습·적용했습니다. 부팀장(백엔드 팀장)으로 백엔드 파트의 커뮤니케이션과 프로젝트 관리를 맡았습니다.
-- [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원 도메인(회원 가입, 로그인·로그아웃, 마이페이지)과 북마크 도메인 API를 개발하고 Spring Security 인증(JWT)을 구현했습니다.
-
-## 🏆 수상 · 자격 · 학력
-
-- **수상**: ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트 최우수상(2026.11), 방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8)
-- **IT**: 정보처리기사(2023.6), SQL개발자(2023.4), ADsP(2025.6)
-- **금융**: 재무위험관리사(국내 FRM, 2024.8), 전산회계 1급(2025.2), 파생상품투자상담사 · 펀드투자상담사 · 외환관리사(2011)
-- **어학**: 영어 TOEIC 985(2021.8), 프랑스어 DELF B2(2019.1)
-- **학력**: 한국방송통신대학교 컴퓨터과학과 이학사(2023.8, 3.8/4.5), 고려대학교 국제대학원 국제학석사(2012.2), 고려대학교 사범대학 영어교육과 문학사(2008.2)
-- **교육과정**: 수도권 ICT 이노베이션 스퀘어 인공지능 고급(음성)(2026.9~11), 모두의 연구소 AI/LLM 서비스 개발 부트캠프 5기(2026.2~5), 코드스테이츠 백엔드 부트캠프 41기(2022.8~2023.2), KH정보교육원 응용SW 개발자 양성과정(2021.10~2022.4)
+- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인 구현, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 파트의 커뮤니케이션과 프로젝트 관리 담당
+- [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원 도메인(회원 가입, 로그인·로그아웃, 마이페이지)과 북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
 
 ## 🍀 My development tools
  - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
@@ -137,6 +129,15 @@
 ![Static Badge](https://img.shields.io/badge/React-%2361DAFB?style=flat&logo=React&logoColor=black)
 ![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
+
+## 🏆 수상 · 자격 · 학력
+
+- **수상**: ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트 최우수상(2026.11), 방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)
+- **IT**: 정보처리기사(2023.6.9), SQL개발자(2023.4.14), ADsP(2025.6.13)
+- **금융**: 재무위험관리사(국내 FRM, 2024.8.29), 전산회계 1급(2025.2.27), 파생상품투자상담사(2011.7.22) · 외환관리사(2011.8.19) · 펀드투자상담사(2011.9.16)
+- **어학**: 영어 TOEIC 985(2021.8.22), 프랑스어 DELF B2(2019.1.15)
+- **학력**: 한국방송통신대학교 컴퓨터과학과 이학사(2023.8.23), 고려대학교 국제대학원 국제학석사(2012.2.24), 고려대학교 사범대학 영어교육과 문학사(2008.2.25)
+- **교육과정**: 수도권 ICT 이노베이션 스퀘어 인공지능 고급(음성)(2026.9.14 ~ 2026.11.12), 모두의 연구소 AI/LLM 서비스 개발 부트캠프 5기(2026.2~5), 코드스테이츠 백엔드 부트캠프 41기(2022.8.19 ~ 2023.2.10), KH정보교육원 응용SW 개발자 양성과정(2021.10.4 ~ 2022.4.4)
 
 ## 📗 Also on GitHub
  - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
