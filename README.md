@@ -3,6 +3,8 @@
 6년간의 금융 실무 경험을 보유한, 4년차 **Java · Spring 백엔드 개발자**입니다.<br>
 국채 트레이딩 시스템과 결제 시스템을 개발해 왔고, 문제를 풀고 데이터를 다루는 일을 좋아합니다. 직접 만들고 배포하며 배웁니다.
 
+**Core stack** ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white) ![Static Badge](https://img.shields.io/badge/Spring%20Boot-%236DB33F?style=flat&logo=Spring%20Boot&logoColor=white) ![Static Badge](https://img.shields.io/badge/Spring%20Data%20JPA-%236DB33F?style=flat&logo=Spring&logoColor=white) ![Static Badge](https://img.shields.io/badge/PostgreSQL-%234169E1?style=flat&logo=PostgreSQL&logoColor=white) ![Static Badge](https://img.shields.io/badge/Apache%20Kafka-%23231F20?style=flat&logo=Apache%20Kafka&logoColor=white) ![Static Badge](https://img.shields.io/badge/Redis-%23DC382D?style=flat&logo=Redis&logoColor=white) ![Static Badge](https://img.shields.io/badge/Docker-%232496ED?style=flat&logo=Docker&logoColor=white) ![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
+
 📄 **업무 경험과 프로젝트 상세는 [CV (Notion)](https://greenkey20.notion.site/eunyoung-kang)에서 볼 수 있습니다.**
 
 ## 💼 Experience
