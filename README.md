@@ -7,42 +7,6 @@
 
 📄 **업무 경험과 프로젝트 상세는 [CV (Notion)](https://greenkey20.notion.site/eunyoung-kang)에서 볼 수 있습니다.**
 
-## 💼 Experience
-
-**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
-
-- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
-  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 딜러용 거래 웹앱 **백엔드 개발**: Hexagonal + CQRS 구조 MSA(Kafka · FeignClient)에서 **Risk Management, Portfolio, 알고리즘(시그널) 서비스**와 조회 서비스 담당, 스프린트 종료 회의 발표 템플릿을 제작해 팀에 공유
-  - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스 개발(대사 대상 건수 2/3 수준으로 감소), 전송·손익명세 화면은 기존 화면 코드 구조를 활용해 구현
-  - **운영 대응·성능**: 운영 반영 후 이슈 3건에 긴급 대응(로그 없는 중복 매칭은 소스 재분석·시뮬레이션으로 규명), 운영 데이터 대조로 매도가능수량 이상 원인 2가지 수정, 손익명세 조회 지연은 구간별 계측으로 병목을 규명해 원인 데이터(미정리 전일 포지션) 정리로 해소(수치는 CV 참조), 운영 점검에 업무 로그·Grafana 활용, 운영 환경 점검 체크리스트·쿼리 작성
-  - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장해 사후 추적 가능하게 구현, KRX 호가 수신 시 **호가 초 단위 스냅샷과 통계**를 Redis/DB에 저장
-  - **사내 크립토거래시스템**(Tradegene-crypto, 2025.4.10 ~ 2025.7.30): Signal MSA로 실시간 이벤트 기반 시그널을 발행하고(근거 JSONB 저장 패턴은 이후 프로젝트 2개의 기본 틀로 확장), 7단계 토픽 체인을 end-to-end로 검증해 ack 순서 오류 등 정합성 결함 수정. 시그널 고도화로 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
-    - **Portfolio MSA**: 포트폴리오 성과·성과상세·포지션 내역 조회 API 및 화면 목업 구현
-
-- **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
-  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문(MT298·202·204·900·910)·대사·지준 처리 연동 개발 담당(은행 외환 결제 업무 경험을 정합성 파악에 활용)
-  - 통화 17개의 대사 상태 전송 전 검증, 담당 화면 약 20개 구현, 집계 조회를 단일 join 쿼리로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
-
-**한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
-
-- 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
-
-## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
-
-### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
-`Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
-
-**문의(Q&A), 판매자 정산, 공지사항** 기능 담당
-- **1:1 문의/답변**: 문의 등록·수정·삭제·검색, 판매자 답변(첨부파일·JavaMail 이메일), 평점·주문 연동 조회·자동완성은 AJAX로 비동기 처리
-- **판매자 정산·공지사항**: 주문·배송 상태별 건수와 정산 예정 금액(수수료 5% 반영)을 집계하는 MyBatis/Oracle SQL, 정산 상세 페이징, Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정과 사용자 조회
-
-### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
-`Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
-
-목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
-- Spring Boot + JSP/JSTL + jQuery로 화면·API를 개발해 Tomcat(WAR)으로 배포, Spring Security 적용(Stack Overflow 클론 구성 응용)
-- GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD 파이프라인** 구성, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성·저장
-
 ## ⚙️ 백엔드 설계 · 운영
 
 ### 🪐 [Inner Orbit](https://github.com/greenkey20/inner-orbit): 감정·인사이트 로그 서비스 (백엔드 중심 개인 프로젝트)
@@ -71,6 +35,38 @@
 
 - [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
 - [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원·북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
+
+## 💼 Experience
+
+**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
+
+- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
+  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 딜러용 거래 웹앱 **백엔드 개발**: Hexagonal + CQRS 구조 MSA(Kafka · FeignClient)에서 Risk Management, 알고리즘(시그널), 조회 서비스 담당
+  - **정합성·운영 대응**: 체결가 기준으로 거래정보를 생성·전송하는 프로세스 개발(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건 긴급 대응, 운영 데이터 대조와 병목 분석(수치는 CV 참조), 운영 환경 점검 체크리스트·쿼리 작성
+  - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장, KRX 호가 수신 시 초 단위 스냅샷·통계를 Redis/DB에 저장. 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서는 Signal MSA와 Portfolio MSA 조회 API를 맡고 7단계 토픽 체인을 end-to-end로 검증
+
+- **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
+  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문 송수신·대사·지준 처리 연동 개발 담당, 통화 17개 전송 전 대사 검증, 집계 조회를 단일 join으로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
+
+**한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
+
+- 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
+
+## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
+
+### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
+`Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
+
+**문의(Q&A), 판매자 정산, 공지사항** 기능 담당
+- **1:1 문의/답변**: 문의 등록·수정·삭제·검색, 판매자 답변(첨부파일·JavaMail 이메일), 평점·주문 연동 조회·자동완성은 AJAX로 비동기 처리
+- **판매자 정산·공지사항**: 주문·배송 상태별 건수와 정산 예정 금액(수수료 5% 반영)을 집계하는 MyBatis/Oracle SQL, 정산 상세 페이징, Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정과 사용자 조회
+
+### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
+`Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
+
+목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
+- Spring Boot + JSP/JSTL + jQuery로 화면·API를 개발해 Tomcat(WAR)으로 배포, Spring Security 적용(Stack Overflow 클론 구성 응용)
+- GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD 파이프라인** 구성, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성·저장
 
 ## 🍀 My development tools
  - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
