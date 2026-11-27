@@ -10,28 +10,16 @@
 **금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
 
 - **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
-  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 국채전문유통시장 솔루션 프로젝트에서 딜러용 거래 웹앱의 **백엔드 개발**을 담당
-    - Hexagonal Architecture + CQRS 구조의 MSA에서 Kafka 이벤트와 FeignClient로 서비스 간 연계
-    - **Risk Management, Portfolio, 알고리즘(시그널 이벤트 로그 · 룰 시그널)** 서비스와 조회(Query) 서비스를 담당하여 개발
-   
-  - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스를 개발하고(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건에 긴급 대응(로그 없는 중복 매칭은 소스 재분석·시뮬레이션으로 원인 규명)
-    - 거래정보 전송·손익명세 화면을 기존 화면 코드 구조를 활용해 구현하고 서버 API와 연동
-    - **운영 데이터 대조·성능 병목 분석**: 매도가능수량 조회 결과를 운영 데이터와 대조해 이상 원인 2가지를 규명·수정하고, 손익명세 조회 지연(응답 37초 → 인덱스 조치 후 13초대)은 구간별 실행 시간 계측으로 병목(특정 종목 약 73만 행 조회가 응답 시간의 약 87%)을 규명한 뒤 미정리 전일 포지션을 정리해 개발서버 기준 19초 → 40ms로 해소
-    - 알고리즘 서버의 호가 스냅샷 30분 이상 처리 지연(개발서버)은 DB I/O 지연과 전일 포지션 정리 배치 미실행이 원인임을 진단
-    - 운영 점검 시 업무 로그와 Grafana 대시보드로 시스템 상태 확인
-
-  - 룰 기반 시그널 판단 로직 구현: 판정 결과·상태와 판정 근거(JSONB payload)를 시그널 이벤트 로그에 저장해 사후 추적 가능
-  - KRX 호가 전문 수신 시 **호가 초 단위 스냅샷과 통계**를 생성해 Redis/DB에 저장
-  - 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서 Signal MSA를 맡아 실시간 이벤트로 거래 가능 여부 시그널을 발행하고(판정 근거를 JSONB로 저장하는 등록 패턴은 이후 프로젝트 2개의 기본 틀로 확장), 체결결과 수신부터 성과 적재·final ack·최종 등록까지 7단계 토픽 체인을 end-to-end로 검증해 ack 순서 오류 등 정합성 결함을 수정. 시그널 고도화 방안으로 복수 이벤트를 결합하는 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
+  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 딜러용 거래 웹앱 **백엔드 개발**: Hexagonal + CQRS 구조 MSA(Kafka · FeignClient)에서 **Risk Management, Portfolio, 알고리즘(시그널) 서비스**와 조회 서비스 담당, 스프린트 종료 회의 발표 템플릿을 제작해 팀에 공유
+  - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스 개발(대사 대상 건수 2/3 수준으로 감소), 전송·손익명세 화면은 기존 화면 코드 구조를 활용해 구현
+  - **운영 대응·성능**: 운영 반영 후 이슈 3건에 긴급 대응(로그 없는 중복 매칭은 소스 재분석·시뮬레이션으로 규명), 운영 데이터 대조로 매도가능수량 이상 원인 2가지 수정, 손익명세 조회 지연은 구간별 계측으로 병목을 규명해 원인 데이터(미정리 전일 포지션) 정리로 해소(수치는 CV 참조), 운영 점검에 업무 로그·Grafana 활용
+  - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장해 사후 추적 가능하게 구현, KRX 호가 수신 시 **호가 초 단위 스냅샷과 통계**를 Redis/DB에 저장
+  - **사내 크립토거래시스템**(Tradegene-crypto, 2025.4.10 ~ 2025.7.30): Signal MSA로 실시간 이벤트 기반 시그널을 발행하고(근거 JSONB 저장 패턴은 이후 프로젝트 2개의 기본 틀로 확장), 7단계 토픽 체인을 end-to-end로 검증해 ack 순서 오류 등 정합성 결함 수정. 시그널 고도화로 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
     - **Portfolio MSA**: 포트폴리오 성과·성과상세·포지션 내역 조회 API 및 화면 목업 구현
-  - **협업**: 스프린트 종료 회의 발표 템플릿을 제작해 팀에 공유
 
 - **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
-  - 장기 운영 중인 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합
-  - 결제 전문(MT298·202·204·900·910) 송수신·결제 대사·지준 처리 업무와 연동 개발 담당
-    - 은행 외환 결제 업무에서 접한 통화 표시 단위·MT 전문 구조 개념을 CLS 결제 데이터 정합성 파악과 모듈 작성에 적용
-    - 결제 대상 통화 17개의 대사 상태를 전송 전에 검증하고, 담당 화면 약 20개를 XFrame/JavaScript로 구현해 서버 프로그램과 연동
-    - 결제 내역 집계 조회를 단일 join 쿼리로 통합해 조회 시간을 20초대에서 3초로 단축하고, MT298·202·204의 MX 전환 작업 수행
+  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문(MT298·202·204·900·910)·대사·지준 처리 연동 개발 담당(은행 외환 결제 업무 경험을 정합성 파악에 활용)
+  - 통화 17개의 대사 상태 전송 전 검증, 담당 화면 약 20개 구현, 집계 조회를 단일 join 쿼리로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
 
 **한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
 
@@ -42,43 +30,33 @@
 ### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
 `Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
 
-구매자와 판매자가 거래하는 웹 서비스를 팀으로 개발. **문의(Q&A), 판매자 정산, 공지사항** 기능 담당
-- **1:1 문의/답변**: 구매자의 문의 등록·수정·삭제·검색과 판매자의 답변(첨부파일 포함) 구현, 답변 등록 시 JavaMail로 구매자에게 이메일 발송, 답변 평점은 AJAX로 비동기 처리
-- **주문 연동 AJAX**: 문의 작성 시 구매자의 주문 목록을 페이징 정보와 함께 JSON으로 비동기 조회, 주문번호 확인과 판매자명 자동완성 검색 구현
-- **판매자 정산**: 오늘의 신규 주문, 배송 상태별 건수, 정산 예정 금액을 집계하는 MyBatis/Oracle SQL 작성(수수료 5% 반영), 새로고침은 AJAX로 처리, 정산 상세 목록 페이징, Apache POI로 **엑셀 다운로드** 제공
-- **공지사항**: 관리자 공지 등록·수정과 사용자 목록·상세 조회 구현
+**문의(Q&A), 판매자 정산, 공지사항** 기능 담당
+- **1:1 문의/답변**: 문의 등록·수정·삭제·검색, 판매자 답변(첨부파일·JavaMail 이메일), 평점·주문 연동 조회·자동완성은 AJAX로 비동기 처리
+- **판매자 정산·공지사항**: 주문·배송 상태별 건수와 정산 예정 금액(수수료 5% 반영)을 집계하는 MyBatis/Oracle SQL, 정산 상세 페이징, Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정과 사용자 조회
 
 ### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
 `Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
 
-목표 기간과 분량을 입력하면 매 회 수행할 분량을 계산해 주고, 일정 저장·수행 트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
-- Spring Boot + JSP/JSTL + jQuery로 화면과 API를 모두 개발하고 Tomcat(WAR)으로 배포
-- Spring Security 적용(아래 Stack Overflow 클론에서 학습한 구성을 응용)
-- GitHub Actions로 빌드 후 S3에 올리고 CodeDeploy로 EC2에 배포하는 **CI/CD 파이프라인** 구성
-- **OpenAI(ChatGPT) API 연동**: RestTemplate으로 Chat Completions API를 호출해, 구조화된 프롬프트에 따라 공부 계획을 생성하고 응답을 저장
+목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
+- Spring Boot + JSP/JSTL + jQuery로 화면·API를 개발해 Tomcat(WAR)으로 배포, Spring Security 적용(Stack Overflow 클론 구성 응용)
+- GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD 파이프라인** 구성, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성·저장
 
 ## ⚙️ 백엔드 설계 · 운영
 
 ### 🪐 [Inner Orbit](https://github.com/greenkey20/inner-orbit): 감정·인사이트 로그 서비스 (백엔드 중심 개인 프로젝트)
 `Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `GitHub Actions` `React`
 
-개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스
-- **목적**: 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
-- **헥사고날 아키텍처(Ports & Adapters)** 로 도메인(`auth`, `log`, `ai`, `weeklyreport`)과 외부 기술(JPA·OpenAI·Redis)을 분리
-- **JWT 인증/인가**: Spring Security + jjwt, BCrypt 해시, 사용자별 데이터 완전 격리(`users` 테이블 + FK)
-- **DB 마이그레이션 운영 규칙**: Flyway(V1~V10)로 스키마 변화를 관리. 커밋된 migration은 수정·삭제하지 않고 새 버전으로 고치는 원칙을 세워 운영 DB와 어긋나지 않게 관리
-- **PostgreSQL JSONB**로 모드별(Daily/Sensory/Insight) 데이터 스키마를 분리하고 V5/V6 마이그레이션으로 이전
-- **Redis**로 AI 질문 이력을 TTL 30일로 관리해 반복 방지, **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장)
-- **Spring AI**로 OpenAI를 연동하고, 저장 전 분석은 Stateless API로 분리
-- Docker Compose(PostgreSQL · Redis · 백엔드 · Nginx 프론트)로 환경 구성, GitHub Actions(build·test·deploy)로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
+개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스. 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
+- **헥사고날 아키텍처(Ports & Adapters)** 로 도메인(`auth`, `log`, `ai`, `weeklyreport`)과 외부 기술(JPA·OpenAI·Redis)을 분리, **JWT 인증/인가**와 사용자별 데이터 격리(`users` 테이블 + FK)
+- **Flyway(V1~V10)** 스키마 관리(커밋된 migration은 수정하지 않고 새 버전으로 변경), **PostgreSQL JSONB**로 모드별 데이터 분리
+- **Redis**(AI 질문 이력, TTL 30일), **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장)
+- Docker Compose, GitHub Actions(build·test·deploy)로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
 
 ### 🎵 [song-lingo](https://github.com/greenkey20/song-lingo): 외국어 문장 발음·받아쓰기 연습 서비스 (기획부터 배포까지 1인 개발)
 `Python` `Streamlit` `faster-whisper` `PostgreSQL` `Oracle Cloud` `Cloudflare Tunnel`
 
 듣고 따라읽거나 받아쓰면 STT로 인식해 오류율(WER/CER)과 틀린 부분을 알려주는 음성 학습 앱. **https://songlingo.kr** 에서 실제 운영 중
-- 로그인(scrypt 해시, 실패 5회 잠금), 로그인 유지 토큰(DB에는 해시만 저장), 초대 코드 가입, 사용자별 서버 저장
-- 앱 시작 시 순서대로 적용되는 SQL 마이그레이션 (`migrations/*.sql`)
-- Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포 및 운영
+- 로그인(scrypt 해시, 실패 5회 잠금)·로그인 유지 토큰·초대 코드 가입, 순서대로 적용되는 SQL 마이그레이션(`migrations/*.sql`), Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포·운영
 - ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트로 36시간 안에 개발·발표하여 **최우수상 수상**
 
 ### 🤖 국채전문유통시장 접속 인프라 개선 문서 RAG (모두의 연구소 서비스 개발자를 위한 LLM 역량 강화 과정, 2026.2.3 ~ 2026.5.9, 1인 개발)
@@ -89,8 +67,8 @@
 ### 👥 코드스테이츠 백엔드 부트캠프 팀 프로젝트 (RESTful API, 2022.12 ~ 2023.1)
 `Java 11` `Spring Boot 2` `Spring Data JPA` `Spring Security` `MySQL` `AWS`
 
-- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인 구현, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 파트의 커뮤니케이션과 프로젝트 관리 담당
-- [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원 도메인(회원 가입, 로그인·로그아웃, 마이페이지)과 북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
+- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
+- [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원·북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
 
 ## 🍀 My development tools
  - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
