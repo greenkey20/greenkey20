@@ -96,6 +96,10 @@
 ![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
 
+## 📗 Also on GitHub
+ - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
+ - <a href="https://github.com/greenkey20/spring-workspace" target="_blank">spring-workspace</a>: Spring MVC·AJAX 학습 코드
+
 ## 💼 Work Experience
 
 **금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
@@ -112,18 +116,7 @@
 
 - 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
 
-## 🏆 수상 · 자격 · 학력
-
-- **수상**: ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트 최우수상(2026.11), 방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)
-- **IT**: 정보처리기사(2023.6.9), SQL개발자(2023.4.14), ADsP(2025.6.13)
-- **금융**: 재무위험관리사(국내 FRM, 2024.8.29), 전산회계 1급(2025.2.27), 파생상품투자상담사(2011.7.22) · 외환관리사(2011.8.19) · 펀드투자상담사(2011.9.16)
-- **어학**: 영어 TOEIC 985(2021.8.22), 프랑스어 DELF B2(2019.1.15)
-- **학력**: 한국방송통신대학교 컴퓨터과학과 이학사(2023.8.23), 고려대학교 국제대학원 국제학석사(2012.2.24), 고려대학교 사범대학 영어교육과 문학사(2008.2.25)
-- **교육과정**: 수도권 ICT 이노베이션 스퀘어 인공지능 고급(음성)(2026.9.14 ~ 2026.11.12), 모두의 연구소 서비스 개발자를 위한 LLM 역량 강화 과정(2026.2.3 ~ 2026.5.9), 코드스테이츠 백엔드 부트캠프 41기(2022.8.19 ~ 2023.2.10), KH정보교육원 응용SW 개발자 양성과정(2021.10.4 ~ 2022.4.4)
-
-## 📗 Also on GitHub
- - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
- - <a href="https://github.com/greenkey20/spring-workspace" target="_blank">spring-workspace</a>: Spring MVC·AJAX 학습 코드
+**자격·학력**: 정보처리기사 · SQL개발자 · 재무위험관리사(FRM) · 방송대 컴퓨터과학 학사 · 고려대 국제통상 석사
 
 ## ✉️ How to reach me
  - Email: greenkey20dev@gmail.com
