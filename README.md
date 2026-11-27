@@ -3,9 +3,51 @@
 6년간의 금융 실무 경험을 보유한, 4년차 **Java · Spring 백엔드 개발자**입니다.<br>
 국채 트레이딩 시스템과 결제 시스템을 개발해 왔고, 문제를 풀고 데이터를 다루는 일을 좋아합니다. 직접 만들고 배포하며 배웁니다.
 
-**Core stack** ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white) ![Static Badge](https://img.shields.io/badge/Spring%20Boot-%236DB33F?style=flat&logo=Spring%20Boot&logoColor=white) ![Static Badge](https://img.shields.io/badge/Spring%20Data%20JPA-%236DB33F?style=flat&logo=Spring&logoColor=white) ![Static Badge](https://img.shields.io/badge/PostgreSQL-%234169E1?style=flat&logo=PostgreSQL&logoColor=white) ![Static Badge](https://img.shields.io/badge/Apache%20Kafka-%23231F20?style=flat&logo=Apache%20Kafka&logoColor=white) ![Static Badge](https://img.shields.io/badge/Redis-%23DC382D?style=flat&logo=Redis&logoColor=white) ![Static Badge](https://img.shields.io/badge/Docker-%232496ED?style=flat&logo=Docker&logoColor=white) ![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
-
 📄 **업무 경험과 프로젝트 상세는 [CV (Notion)](https://greenkey20.notion.site/eunyoung-kang)에서 볼 수 있습니다.**
+
+## 🍀 My development tools
+ - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
+![Static Badge](https://img.shields.io/badge/C-%2300599C?style=flat&logo=C&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Python-3776AB?style=flat&logo=Python&logoColor=white)
+ - Framework:
+![Static Badge](https://img.shields.io/badge/Spring%20Boot-%236DB33F?style=flat&logo=Spring%20Boot&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Spring-%236DB33F?style=flat&logo=Spring&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Spring%20Security-%236DB33F?style=flat&logo=Spring%20Security&logoColor=white)
+![Static Badge](https://img.shields.io/badge/MyBatis-%23000000?style=flat&logoColor=white)
+ - Database: 
+![Static Badge](https://img.shields.io/badge/PostgreSQL-%234169E1?style=flat&logo=PostgreSQL&logoColor=white)
+![Static Badge](https://img.shields.io/badge/MySQL-%234479A1?style=flat&logo=MySQL&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Oracle-%23F80000?style=flat&logo=Oracle&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Redis-%23DC382D?style=flat&logo=Redis&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Apache%20Kafka-%23231F20?style=flat&logo=Apache%20Kafka&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Flyway-%23CC0200?style=flat&logo=Flyway&logoColor=white)
+ - Infra:
+![Static Badge](https://img.shields.io/badge/Docker-%232496ED?style=flat&logo=Docker&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Amazon%20AWS-%23232F3E?style=flat&logo=Amazon%20AWS&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Amazon%20EC2-%23FF9900?style=flat&logo=Amazon%20EC2&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Amazon%20RDS-%23527FFF?style=flat&logo=Amazon%20RDS&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Amazon%20S3-%23569A31?style=flat&logo=Amazon%20S3&logoColor=white)
+![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Apache%20Tomcat-%23F8DC75?style=flat&logo=Apache%20Tomcat&logoColor=black)
+![Static Badge](https://img.shields.io/badge/Nginx-%23009639?style=flat&logo=Nginx&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Linux-%23FCC624?style=flat&logo=Linux&logoColor=black)
+![Static Badge](https://img.shields.io/badge/Grafana-%23F46800?style=flat&logo=Grafana&logoColor=white)
+ - Development Environment:
+![Static Badge](https://img.shields.io/badge/IntelliJ%20IDEA-%23000000?style=flat&logo=IntelliJ%20IDEA&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Eclipse%20IDE-%232C2255?style=flat&logo=Eclipse%20IDE&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Gradle-%2302303A?style=flat&logo=Gradle&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Maven-%23C71A36?style=flat&logo=Apache%20Maven&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Git-%23F05032?style=flat&logo=Git&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Subversion-%23809CC9?style=flat&logo=Subversion&logoColor=white)
+![Static Badge](https://img.shields.io/badge/GitHub-%23181717?style=flat&logo=GitHub&logoColor=white)
+ - Frontend:
+![Static Badge](https://img.shields.io/badge/HTML5-%23E34F26?style=flat&logo=HTML5&logoColor=white)
+![Static Badge](https://img.shields.io/badge/CSS3-%231572B6?style=flat&logo=CSS3&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Bootstrap-%237952B3?style=flat&logo=Bootstrap&logoColor=white)
+![Static Badge](https://img.shields.io/badge/JavaScript-%23F7DF1E?style=flat&logo=JavaScript&logoColor=black)
+![Static Badge](https://img.shields.io/badge/React-%2361DAFB?style=flat&logo=React&logoColor=black)
+![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
+![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
 
 ## ⚙️ 백엔드 설계 · 운영
 
@@ -51,50 +93,6 @@
 목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
 - Spring Boot + JSP/JSTL + jQuery로 화면·API를 개발해 Tomcat(WAR)으로 배포, Spring Security 적용(Stack Overflow 클론 구성 응용)
 - GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD 파이프라인** 구성, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성·저장
-
-## 🍀 My development tools
- - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
-![Static Badge](https://img.shields.io/badge/C-%2300599C?style=flat&logo=C&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Python-3776AB?style=flat&logo=Python&logoColor=white)
- - Framework:
-![Static Badge](https://img.shields.io/badge/Spring%20Boot-%236DB33F?style=flat&logo=Spring%20Boot&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Spring-%236DB33F?style=flat&logo=Spring&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Spring%20Security-%236DB33F?style=flat&logo=Spring%20Security&logoColor=white)
-![Static Badge](https://img.shields.io/badge/MyBatis-%23000000?style=flat&logoColor=white)
- - Database: 
-![Static Badge](https://img.shields.io/badge/PostgreSQL-%234169E1?style=flat&logo=PostgreSQL&logoColor=white)
-![Static Badge](https://img.shields.io/badge/MySQL-%234479A1?style=flat&logo=MySQL&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Oracle-%23F80000?style=flat&logo=Oracle&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Redis-%23DC382D?style=flat&logo=Redis&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Apache%20Kafka-%23231F20?style=flat&logo=Apache%20Kafka&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Flyway-%23CC0200?style=flat&logo=Flyway&logoColor=white)
- - Infra:
-![Static Badge](https://img.shields.io/badge/Docker-%232496ED?style=flat&logo=Docker&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Amazon%20AWS-%23232F3E?style=flat&logo=Amazon%20AWS&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Amazon%20EC2-%23FF9900?style=flat&logo=Amazon%20EC2&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Amazon%20RDS-%23527FFF?style=flat&logo=Amazon%20RDS&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Amazon%20S3-%23569A31?style=flat&logo=Amazon%20S3&logoColor=white)
-![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Apache%20Tomcat-%23F8DC75?style=flat&logo=Apache%20Tomcat&logoColor=black)
-![Static Badge](https://img.shields.io/badge/Nginx-%23009639?style=flat&logo=Nginx&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Linux-%23FCC624?style=flat&logo=Linux&logoColor=black)
-![Static Badge](https://img.shields.io/badge/Grafana-%23F46800?style=flat&logo=Grafana&logoColor=white)
- - Development Environment:
-![Static Badge](https://img.shields.io/badge/IntelliJ%20IDEA-%23000000?style=flat&logo=IntelliJ%20IDEA&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Eclipse%20IDE-%232C2255?style=flat&logo=Eclipse%20IDE&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Gradle-%2302303A?style=flat&logo=Gradle&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Maven-%23C71A36?style=flat&logo=Apache%20Maven&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Git-%23F05032?style=flat&logo=Git&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Subversion-%23809CC9?style=flat&logo=Subversion&logoColor=white)
-![Static Badge](https://img.shields.io/badge/GitHub-%23181717?style=flat&logo=GitHub&logoColor=white)
- - Frontend:
-![Static Badge](https://img.shields.io/badge/HTML5-%23E34F26?style=flat&logo=HTML5&logoColor=white)
-![Static Badge](https://img.shields.io/badge/CSS3-%231572B6?style=flat&logo=CSS3&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Bootstrap-%237952B3?style=flat&logo=Bootstrap&logoColor=white)
-![Static Badge](https://img.shields.io/badge/JavaScript-%23F7DF1E?style=flat&logo=JavaScript&logoColor=black)
-![Static Badge](https://img.shields.io/badge/React-%2361DAFB?style=flat&logo=React&logoColor=black)
-![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
-![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
 
 ## 📗 Also on GitHub
  - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
