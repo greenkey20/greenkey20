@@ -25,7 +25,7 @@
 
 - 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
 
-## 🌐 Web 채널 개발 경험 (Spring MVC · MyBatis · JSP · AJAX)
+## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
 
 ### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
 `Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
