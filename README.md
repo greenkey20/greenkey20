@@ -36,22 +36,6 @@
 - [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
 - [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원·북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
 
-## 💼 Experience
-
-**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
-
-- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
-  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 딜러용 거래 웹앱 **백엔드 개발**: Hexagonal + CQRS 구조 MSA(Kafka · FeignClient)에서 Risk Management, 알고리즘(시그널), 조회 서비스 담당
-  - **정합성·운영 대응**: 체결가 기준으로 거래정보를 생성·전송하는 프로세스 개발(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건 긴급 대응, 운영 데이터 대조와 병목 분석(수치는 CV 참조), 운영 환경 점검 체크리스트·쿼리 작성
-  - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장, KRX 호가 수신 시 초 단위 스냅샷·통계를 Redis/DB에 저장. 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서는 Signal MSA와 Portfolio MSA 조회 API를 맡고 7단계 토픽 체인을 end-to-end로 검증
-
-- **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
-  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문 송수신·대사·지준 처리 연동 개발 담당, 통화 17개 전송 전 대사 검증, 집계 조회를 단일 join으로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
-
-**한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
-
-- 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
-
 ## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
 
 ### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
@@ -111,6 +95,22 @@
 ![Static Badge](https://img.shields.io/badge/React-%2361DAFB?style=flat&logo=React&logoColor=black)
 ![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
+
+## 💼 Work Experience
+
+**금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
+
+- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
+  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 딜러용 거래 웹앱 **백엔드 개발**: Hexagonal + CQRS 구조 MSA(Kafka · FeignClient)에서 Risk Management, 알고리즘(시그널), 조회 서비스 담당
+  - **정합성·운영 대응**: 체결가 기준으로 거래정보를 생성·전송하는 프로세스 개발(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건 긴급 대응, 운영 데이터 대조와 병목 분석(수치는 CV 참조), 운영 환경 점검 체크리스트·쿼리 작성
+  - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장, KRX 호가 수신 시 초 단위 스냅샷·통계를 Redis/DB에 저장. 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서는 Signal MSA와 Portfolio MSA 조회 API를 맡고 7단계 토픽 체인을 end-to-end로 검증
+
+- **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
+  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문 송수신·대사·지준 처리 연동 개발 담당, 통화 17개 전송 전 대사 검증, 집계 조회를 단일 join으로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
+
+**한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
+
+- 외환 및 외화채권 거래 결제, 국내외 기업 여신 마케팅·심사, 국제금융 기획·관리
 
 ## 🏆 수상 · 자격 · 학력
 
