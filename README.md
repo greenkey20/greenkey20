@@ -9,23 +9,27 @@
 
 **금융 SI/솔루션 백엔드 개발 · 자본시장사업부 (2023.11.1 ~ 현재)**
 
-- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `PostgreSQL` `Kafka` `Redis`
-  - 은행 고객사 3곳의 국채전문유통시장 솔루션 프로젝트에서 딜러용 거래 웹앱의 **백엔드 개발**을 담당
+- **Tradegene** ([국채전문유통시장 트레이딩 솔루션](http://www.tradegene.co.kr)) — `Java 17` `Spring Boot 3` `Spring Data JPA` `QueryDSL` `PostgreSQL` `Kafka` `Redis` `Grafana`
+  - 은행 고객사 3곳(고객사별 일일 사용자 딜러 약 10명 내외)의 국채전문유통시장 솔루션 프로젝트에서 딜러용 거래 웹앱의 **백엔드 개발**을 담당
     - Hexagonal Architecture + CQRS 구조의 MSA에서 Kafka 이벤트와 FeignClient로 서비스 간 연계
     - **Risk Management, Portfolio, 알고리즘(시그널 이벤트 로그 · 룰 시그널)** 서비스와 조회(Query) 서비스를 담당하여 개발
    
-  - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스를 개발하고(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건에 긴급 대응
+  - **거래정보 생성·전송**: 전일 포지션과 당일 체결을 체결가 기준으로 매칭해 백오피스로 전송하는 프로세스를 개발하고(대사 대상 건수 2/3 수준으로 감소), 운영 반영 후 이슈 3건에 긴급 대응(로그 없는 중복 매칭은 소스 재분석·시뮬레이션으로 원인 규명)
     - 거래정보 전송·손익명세 화면을 기존 화면 코드 구조를 활용해 구현하고 서버 API와 연동
-    - **운영 데이터 대조·성능 병목 분석**: 매도가능수량 조회 결과를 운영 데이터와 대조해 이상 원인 2가지를 규명·수정하고, 손익명세 조회 지연(응답 37초)은 병목을 정량으로 규명한 뒤 전일 포지션 정리로 해소
+    - **운영 데이터 대조·성능 병목 분석**: 매도가능수량 조회 결과를 운영 데이터와 대조해 이상 원인 2가지를 규명·수정하고, 손익명세 조회 지연(응답 37초 → 인덱스 조치 후 13초대)은 구간별 실행 시간 계측으로 병목(특정 종목 약 73만 행 조회가 응답 시간의 약 87%)을 규명한 뒤 미정리 전일 포지션을 정리해 개발서버 기준 19초 → 40ms로 해소
+    - 알고리즘 서버의 호가 스냅샷 30분 이상 처리 지연(개발서버)은 DB I/O 지연과 전일 포지션 정리 배치 미실행이 원인임을 진단
+    - 운영 점검 시 업무 로그와 Grafana 대시보드로 시스템 상태 확인
 
   - 룰 기반 시그널 판단 로직 구현: 판정 결과·상태와 판정 근거(JSONB payload)를 시그널 이벤트 로그에 저장해 사후 추적 가능
   - KRX 호가 전문 수신 시 **호가 초 단위 스냅샷과 통계**를 생성해 Redis/DB에 저장
-  - 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서 Signal MSA를 맡아 실시간 이벤트로 거래 가능 여부 시그널을 발행하고, 체결→포지션→평가→성과 7단계 이벤트 체인의 정합성 결함을 발견·수정. 시그널 고도화 방안으로 복수 이벤트를 결합하는 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
+  - 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서 Signal MSA를 맡아 실시간 이벤트로 거래 가능 여부 시그널을 발행하고(판정 근거를 JSONB로 저장하는 등록 패턴은 이후 프로젝트 2개의 기본 틀로 확장), 체결결과 수신부터 성과 적재·final ack·최종 등록까지 7단계 토픽 체인을 end-to-end로 검증해 ack 순서 오류 등 정합성 결함을 수정. 시그널 고도화 방안으로 복수 이벤트를 결합하는 Fusion 룰과 Window 기반 Event Buffer(원시 호가 전체 대신 spread·midPrice 등 요약 상태만 유지)를 설계
     - **Portfolio MSA**: 포트폴리오 성과·성과상세·포지션 내역 조회 API 및 화면 목업 구현
+  - **협업**: 스프린트 종료 회의 발표 템플릿을 제작해 팀에 공유
 
 - **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
   - 장기 운영 중인 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합
   - 결제 전문(MT298·202·204·900·910) 송수신·결제 대사·지준 처리 업무와 연동 개발 담당
+    - 은행 외환 결제 업무에서 접한 통화 표시 단위·MT 전문 구조 개념을 CLS 결제 데이터 정합성 파악과 모듈 작성에 적용
     - 결제 대상 통화 17개의 대사 상태를 전송 전에 검증하고, 담당 화면 약 20개를 XFrame/JavaScript로 구현해 서버 프로그램과 연동
     - 결제 내역 집계 조회를 단일 join 쿼리로 통합해 조회 시간을 20초대에서 3초로 단축하고, MT298·202·204의 MX 전환 작업 수행
 
@@ -56,16 +60,17 @@
 ## ⚙️ 백엔드 설계 · 운영
 
 ### 🪐 [Inner Orbit](https://github.com/greenkey20/inner-orbit): 감정·인사이트 로그 서비스 (백엔드 중심 개인 프로젝트)
-`Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `React`
+`Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `GitHub Actions` `React`
 
 개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스
+- **목적**: 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
 - **헥사고날 아키텍처(Ports & Adapters)** 로 도메인(`auth`, `log`, `ai`, `weeklyreport`)과 외부 기술(JPA·OpenAI·Redis)을 분리
 - **JWT 인증/인가**: Spring Security + jjwt, BCrypt 해시, 사용자별 데이터 완전 격리(`users` 테이블 + FK)
 - **DB 마이그레이션 운영 규칙**: Flyway(V1~V10)로 스키마 변화를 관리. 커밋된 migration은 수정·삭제하지 않고 새 버전으로 고치는 원칙을 세워 운영 DB와 어긋나지 않게 관리
 - **PostgreSQL JSONB**로 모드별(Daily/Sensory/Insight) 데이터 스키마를 분리하고 V5/V6 마이그레이션으로 이전
 - **Redis**로 AI 질문 이력을 TTL 30일로 관리해 반복 방지, **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장)
 - **Spring AI**로 OpenAI를 연동하고, 저장 전 분석은 Stateless API로 분리
-- Docker Compose(PostgreSQL · Redis · Nginx)로 개발·운영 환경 구성
+- Docker Compose(PostgreSQL · Redis · 백엔드 · Nginx 프론트)로 환경 구성, GitHub Actions(build·test·deploy)로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
 
 ### 🎵 [song-lingo](https://github.com/greenkey20/song-lingo): 외국어 문장 발음·받아쓰기 연습 서비스 (기획부터 배포까지 1인 개발)
 `Python` `Streamlit` `faster-whisper` `PostgreSQL` `Oracle Cloud` `Cloudflare Tunnel`
@@ -113,6 +118,7 @@
 ![Static Badge](https://img.shields.io/badge/Apache%20Tomcat-%23F8DC75?style=flat&logo=Apache%20Tomcat&logoColor=black)
 ![Static Badge](https://img.shields.io/badge/Nginx-%23009639?style=flat&logo=Nginx&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Linux-%23FCC624?style=flat&logo=Linux&logoColor=black)
+![Static Badge](https://img.shields.io/badge/Grafana-%23F46800?style=flat&logo=Grafana&logoColor=white)
  - Development Environment:
 ![Static Badge](https://img.shields.io/badge/IntelliJ%20IDEA-%23000000?style=flat&logo=IntelliJ%20IDEA&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Eclipse%20IDE-%232C2255?style=flat&logo=Eclipse%20IDE&logoColor=white)
