@@ -6,28 +6,37 @@
 📄 **업무 경험과 프로젝트 상세는 [CV (Notion)](https://greenkey20.notion.site/eunyoung-kang)에서 볼 수 있습니다.**
 
 ## 🍀 My development tools
- - Language: ![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
+ - Language:
+![Static Badge](https://img.shields.io/badge/Java-007396?style=flat&logo=Java&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/C-%2300599C?style=flat&logo=C&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Python-3776AB?style=flat&logo=Python&logoColor=white)
- - Framework:
+ - Backend:
 ![Static Badge](https://img.shields.io/badge/Spring%20Boot-%236DB33F?style=flat&logo=Spring%20Boot&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Spring-%236DB33F?style=flat&logo=Spring&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Spring%20Security-%236DB33F?style=flat&logo=Spring%20Security&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/MyBatis-%23000000?style=flat&logoColor=white)
- - Database: 
+ - Data:
 ![Static Badge](https://img.shields.io/badge/PostgreSQL-%234169E1?style=flat&logo=PostgreSQL&logoColor=white)
-![Static Badge](https://img.shields.io/badge/MySQL-%234479A1?style=flat&logo=MySQL&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Oracle-%23F80000?style=flat&logo=Oracle&logoColor=white)
+![Static Badge](https://img.shields.io/badge/MySQL-%234479A1?style=flat&logo=MySQL&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Redis-%23DC382D?style=flat&logo=Redis&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Apache%20Kafka-%23231F20?style=flat&logo=Apache%20Kafka&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Flyway-%23CC0200?style=flat&logo=Flyway&logoColor=white)
- - Infra:
+ - Infra · Tools:
 ![Static Badge](https://img.shields.io/badge/Docker-%232496ED?style=flat&logo=Docker&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Amazon%20AWS-%23232F3E?style=flat&logo=Amazon%20AWS&logoColor=white)
+![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Git-%23F05032?style=flat&logo=Git&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Subversion-%23809CC9?style=flat&logo=Subversion&logoColor=white)
+
+<details>
+<summary>More tools</summary>
+
+ - Framework:
+![Static Badge](https://img.shields.io/badge/Spring-%236DB33F?style=flat&logo=Spring&logoColor=white)
+![Static Badge](https://img.shields.io/badge/Flyway-%23CC0200?style=flat&logo=Flyway&logoColor=white)
+ - Infra:
 ![Static Badge](https://img.shields.io/badge/Amazon%20EC2-%23FF9900?style=flat&logo=Amazon%20EC2&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Amazon%20RDS-%23527FFF?style=flat&logo=Amazon%20RDS&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Amazon%20S3-%23569A31?style=flat&logo=Amazon%20S3&logoColor=white)
-![Static Badge](https://img.shields.io/badge/GitHub%20Actions-%232088FF?style=flat&logo=GitHub%20Actions&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Apache%20Tomcat-%23F8DC75?style=flat&logo=Apache%20Tomcat&logoColor=black)
 ![Static Badge](https://img.shields.io/badge/Nginx-%23009639?style=flat&logo=Nginx&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Linux-%23FCC624?style=flat&logo=Linux&logoColor=black)
@@ -37,8 +46,6 @@
 ![Static Badge](https://img.shields.io/badge/Eclipse%20IDE-%232C2255?style=flat&logo=Eclipse%20IDE&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Gradle-%2302303A?style=flat&logo=Gradle&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/Maven-%23C71A36?style=flat&logo=Apache%20Maven&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Git-%23F05032?style=flat&logo=Git&logoColor=white)
-![Static Badge](https://img.shields.io/badge/Subversion-%23809CC9?style=flat&logo=Subversion&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/GitHub-%23181717?style=flat&logo=GitHub&logoColor=white)
  - Frontend:
 ![Static Badge](https://img.shields.io/badge/HTML5-%23E34F26?style=flat&logo=HTML5&logoColor=white)
@@ -49,22 +56,22 @@
 ![Static Badge](https://img.shields.io/badge/jQuery-%230769AD?style=flat&logo=jQuery&logoColor=white)
 ![Static Badge](https://img.shields.io/badge/JSP-007396?style=flat&logo=JSP&logoColor=white)
 
+</details>
+
 ## ⚙️ 백엔드 설계 · 운영
 
 ### 🪐 [Inner Orbit](https://github.com/greenkey20/inner-orbit): 감정·인사이트 로그 서비스 (백엔드 중심 개인 프로젝트)
 `Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `GitHub Actions` `React`
 
-개발자의 일상·감각·통찰을 구조화해서 기록하고, AI로 패턴을 분석하는 멀티 유저 웹 서비스. 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
-- **헥사고날 아키텍처(Ports & Adapters)** 로 도메인(`auth`, `log`, `ai`, `weeklyreport`)과 외부 기술(JPA·OpenAI·Redis)을 분리, **JWT 인증/인가**와 사용자별 데이터 격리(`users` 테이블 + FK)
-- **Flyway(V1~V10)** 스키마 관리(커밋된 migration은 수정하지 않고 새 버전으로 변경), **PostgreSQL JSONB**로 모드별 데이터 분리
-- **Redis**(AI 질문 이력, TTL 30일), **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장)
-- Docker Compose, GitHub Actions(build·test·deploy)로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
+개발자의 일상·감각·통찰을 기록하고 AI로 패턴을 분석하는 멀티 유저 웹 서비스. 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
+- **헥사고날 아키텍처**로 도메인과 외부 기술(JPA·OpenAI·Redis) 분리, **JWT 인증/인가**와 사용자별 데이터 격리, **Flyway(V1~V10)** 스키마 관리, **PostgreSQL JSONB**
+- **Redis**(AI 질문 이력, TTL 30일), **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장), GitHub Actions로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
 
 ### 🎵 [song-lingo](https://github.com/greenkey20/song-lingo): 외국어 문장 발음·받아쓰기 연습 서비스 (기획부터 배포까지 1인 개발)
 `Python` `Streamlit` `faster-whisper` `PostgreSQL` `Oracle Cloud` `Cloudflare Tunnel`
 
 듣고 따라읽거나 받아쓰면 STT로 인식해 오류율(WER/CER)과 틀린 부분을 알려주는 음성 학습 앱. **https://songlingo.kr** 에서 실제 운영 중
-- 로그인(scrypt 해시, 실패 5회 잠금)·로그인 유지 토큰·초대 코드 가입, 순서대로 적용되는 SQL 마이그레이션(`migrations/*.sql`), Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포·운영
+- 로그인·초대 코드 가입, SQL 마이그레이션, Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포·운영
 - ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트로 36시간 안에 개발·발표하여 **최우수상 수상**
 
 ### 🤖 국채전문유통시장 접속 인프라 개선 문서 RAG (모두의 연구소 서비스 개발자를 위한 LLM 역량 강화 과정, 2026.2.3 ~ 2026.5.9, 1인 개발)
@@ -75,7 +82,7 @@
 ### 👥 코드스테이츠 백엔드 부트캠프 팀 프로젝트 (RESTful API, 2022.12 ~ 2023.1)
 `Java 11` `Spring Boot 2` `Spring Data JPA` `Spring Security` `MySQL` `AWS`
 
-- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입(비밀번호 암호화·이메일 중복 검증)·로그인, Spring Security(STATELESS 세션·CORS·권한별 접근 제어) 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
+- [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입·로그인, Spring Security 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
 - [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원·북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
 
 ## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
@@ -84,15 +91,13 @@
 `Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
 
 **문의(Q&A), 판매자 정산, 공지사항** 기능 담당
-- **1:1 문의/답변**: 문의 등록·수정·삭제·검색, 판매자 답변(첨부파일·JavaMail 이메일), 평점·주문 연동 조회·자동완성은 AJAX로 비동기 처리
-- **판매자 정산·공지사항**: 주문·배송 상태별 건수와 정산 예정 금액(수수료 5% 반영)을 집계하는 MyBatis/Oracle SQL, 정산 상세 페이징, Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정과 사용자 조회
+- 1:1 문의/답변(첨부파일·JavaMail 이메일, 주문 연동 조회는 AJAX), 판매자 정산 집계 SQL(MyBatis/Oracle)과 Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정
 
 ### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
 `Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
 
 목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
-- Spring Boot + JSP/JSTL + jQuery로 화면·API를 개발해 Tomcat(WAR)으로 배포, Spring Security 적용(Stack Overflow 클론 구성 응용)
-- GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD 파이프라인** 구성, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성·저장
+- Spring Boot + JSP/JSTL + jQuery로 개발해 Tomcat(WAR) 배포, GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD**, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성
 
 ## 📗 Also on GitHub
  - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
