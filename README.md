@@ -1,7 +1,7 @@
 # Hi, I am Eunyoung 👋
 
 6년간의 금융 실무 경험을 보유한, 4년차 **Java · Spring 백엔드 개발자**입니다.<br>
-국채 트레이딩 시스템과 결제 시스템을 개발해 왔고, 문제를 풀고 데이터를 다루는 일을 좋아합니다. 직접 만들고 배포하며 배웁니다.
+국채 트레이딩 시스템과 결제 시스템을 개발해 왔고, 이벤트 정합성과 운영 데이터를 근거로 원인을 추적해 해결하는 일을 좋아합니다. 직접 만들고 배포하며 배웁니다.
 
 📄 **업무 경험과 프로젝트 상세는 [CV (Notion)](https://greenkey20.notion.site/eunyoung-kang)에서 볼 수 있습니다.**
 
@@ -64,8 +64,9 @@
 `Java 21` `Spring Boot 3.5` `Spring Security` `JPA` `PostgreSQL` `Flyway` `Redis` `Docker Compose` `GitHub Actions` `React`
 
 개발자의 일상·감각·통찰을 기록하고 AI로 패턴을 분석하는 멀티 유저 웹 서비스. 회사 프로젝트에서 직접 담당하지 못한 영역(배포 자동화 CI/CD, 스케줄링, DDL 관리)을 실험
-- **헥사고날 아키텍처**로 도메인과 외부 기술(JPA·OpenAI·Redis) 분리, **JWT 인증/인가**와 사용자별 데이터 격리, **Flyway(V1~V10)** 스키마 관리, **PostgreSQL JSONB**
+- **헥사고날 아키텍처**로 도메인과 외부 기술(JPA·OpenAI·Redis) 분리, **Spring Security · JWT · BCrypt 인증/인가**와 사용자별 데이터 격리(users FK), **Flyway(V1~V10)** 스키마 관리, **PostgreSQL JSONB**
 - **Redis**(AI 질문 이력, TTL 30일), **`@Scheduled`** 주간 리포트 자동 생성(멱등성 보장), GitHub Actions로 main push 시 SSH 배포, Oracle Cloud 서버에서 운영
+- AI 코딩 도구(Claude Code) 사용 시 커밋된 Flyway migration 수정 금지 등 운영 DB 규칙을 `CLAUDE_RULES.md`로 문서화해 AI가 만든 변경을 통제
 
 ### 🎵 [song-lingo](https://github.com/greenkey20/song-lingo): 외국어 문장 발음·받아쓰기 연습 서비스 (기획부터 배포까지 1인 개발)
 `Python` `Streamlit` `faster-whisper` `PostgreSQL` `Oracle Cloud` `Cloudflare Tunnel`
@@ -73,6 +74,12 @@
 듣고 따라읽거나 받아쓰면 STT로 인식해 오류율(WER/CER)과 틀린 부분을 알려주는 음성 학습 앱. **https://songlingo.kr** 에서 실제 운영 중
 - 로그인·초대 코드 가입, SQL 마이그레이션, Oracle Cloud VM + systemd + Cloudflare 터널(HTTPS) 배포·운영
 - ICT 이노베이션 스퀘어 Voice-AI 부트캠프 개인 프로젝트로 36시간 안에 개발·발표하여 **최우수상 수상**
+
+### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (Spring Boot 웹 서비스, 기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
+`Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
+
+목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
+- Spring Boot + JSP/JSTL + jQuery로 개발해 Tomcat(WAR) 배포, GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD**, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성
 
 ### 🤖 국채전문유통시장 접속 인프라 개선 문서 RAG (모두의 연구소 서비스 개발자를 위한 LLM 역량 강화 과정, 2026.2.3 ~ 2026.5.9, 1인 개발)
 `Python` `LangChain` `RAG`
@@ -85,22 +92,9 @@
 - [Stack Overflow 클론](https://github.com/codestates-seb/seb41_pre_036/tree/dev) (백엔드 3인·프론트엔드 3인): 질문 CRUD API, 회원 가입·로그인, Spring Security 학습·적용. 부팀장(백엔드 팀장)으로 백엔드 커뮤니케이션과 프로젝트 관리 담당
 - [66Challenge](https://github.com/codestates-seb/66Challenge/tree/devBack) (백엔드 3인·프론트엔드 4인): 회원·북마크 도메인 API 개발, Spring Security 인증(JWT) 구현
 
-## 🌐 Web 채널 개발 경험 (Spring · JSP · jQuery/AJAX)
-
-### 🛒 [SOSOBUTSTRONG(위메샐)](https://github.com/greenkey20/SOSOBUTSTRONG): 판매자·구매자 거래 웹 서비스 (KH정보교육원 팀 프로젝트, 2022.3.2 ~ 2022.4.4)
-`Java` `Spring MVC` `MyBatis` `Oracle` `JSP/JSTL` `jQuery(AJAX)` `Maven`
-
-**문의(Q&A), 판매자 정산, 공지사항** 기능 담당
-- 1:1 문의/답변(첨부파일·JavaMail 이메일, 주문 연동 조회는 AJAX), 판매자 정산 집계 SQL(MyBatis/Oracle)과 Apache POI **엑셀 다운로드**, 관리자 공지 등록·수정
-
-### 🗓️ [Alloc(알록)](https://github.com/greenkey20/knou-key-project): 활동 계획 계산기 (기획·개발·배포 1인, 2023.6.28 ~ 2023.8.6)
-`Java 17` `Spring Boot 3.1` `Spring Data JPA` `Spring Security` `JSP/JSTL` `jQuery` `MySQL(AWS RDS)` `AWS EC2` `GitHub Actions` `S3` `CodeDeploy`
-
-목표 기간과 분량으로 매 회 수행할 분량을 계산해 주고 일정 저장·트래킹·통계·게시판을 제공하는 웹 서비스. **방송대 컴퓨터과학과 총장배 소프트웨어 경진대회 은상(2023.8.26)**
-- Spring Boot + JSP/JSTL + jQuery로 개발해 Tomcat(WAR) 배포, GitHub Actions → S3 → CodeDeploy → EC2 **CI/CD**, **OpenAI(ChatGPT) API 연동**으로 공부 계획 생성
-
 ## 📗 Also on GitHub
  - <a href="https://github.com/greenkey20/algorithm" target="_blank">algorithm</a>: 알고리즘 문제 풀이
+ - <a href="https://github.com/greenkey20/SOSOBUTSTRONG" target="_blank">SOSOBUTSTRONG</a>: Spring MVC·MyBatis·Oracle 팀 프로젝트(KH정보교육원, 2022.3.2 ~ 2022.4.4), 1:1 문의·판매자 정산·공지사항 담당
  - <a href="https://github.com/greenkey20/spring-workspace" target="_blank">spring-workspace</a>: Spring MVC·AJAX 학습 코드
 
 ## 💼 Work Experience
@@ -113,7 +107,7 @@
   - **시그널·호가**: 룰 기반 시그널 판정 결과와 근거(JSONB)를 이벤트 로그에 저장, KRX 호가 수신 시 초 단위 스냅샷·통계를 Redis/DB에 저장. 사내 크립토거래시스템(Tradegene-crypto, 2025.4.10 ~ 2025.7.30)에서는 Signal MSA와 Portfolio MSA 조회 API를 맡고 7단계 토픽 체인을 end-to-end로 검증
 
 - **CLS 결제 시스템 재구축** (2024.1.15 ~ 2025.4.9) — `C (ProFrame)` `Oracle` `JavaScript (XFrame)`
-  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문 송수신·대사·지준 처리 연동 개발 담당, 통화 17개 전송 전 대사 검증, 집계 조회를 단일 join으로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
+  - 레거시 CLS 결제 시스템을 은행의 상품처리시스템 안으로 통합하고 결제 전문 송수신·지준 처리 연동 개발 담당, 통화 17개 전송 전 대사 상태 검증, 집계 조회를 단일 join으로 통합해 20초대에서 3초로 단축, MT298·202·204의 MX 전환 수행
 
 **한국산업은행 · 행원/대리 (2011.12.30 ~ 2018.4.27)**
 
